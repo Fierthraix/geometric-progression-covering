@@ -1,0 +1,54 @@
+theorem First.Source.evaluation : IsLeast First.Source.values (sInf First.Source.values) ∧
+  Filter.Tendsto (First.Source.ratio 1 1) Filter.atTop (nhds (sInf First.Source.values)) ∧
+    Filter.Tendsto (fun Y => ↑(First.approxC Y)) Filter.atTop (nhds (sInf First.Source.values)) ∧
+      ∀ (Y : ℕ), 0 < Y → |sInf First.Source.values - ↑(First.approxC Y)| ≤ 1 / (2 * ↑Y) :=
+Eq.mpr
+  (id
+    (congrArg
+      (fun _a =>
+        IsLeast _a (sInf _a) ∧
+          Filter.Tendsto (First.Source.ratio 1 1) Filter.atTop (nhds (sInf _a)) ∧
+            Filter.Tendsto (fun Y => ↑(First.approxC Y)) Filter.atTop (nhds (sInf _a)) ∧
+              ∀ (Y : ℕ), 0 < Y → |sInf _a - ↑(First.approxC Y)| ≤ 1 / (2 * ↑Y))
+      First.Source.all_values))
+  (Eq.mpr
+    (id
+      (congrArg
+        (fun _a =>
+          IsLeast ReverseCover.Rates (sInf ReverseCover.Rates) ∧
+            Filter.Tendsto _a Filter.atTop (nhds (sInf ReverseCover.Rates)) ∧
+              Filter.Tendsto (fun Y => ↑(First.approxC Y)) Filter.atTop (nhds (sInf ReverseCover.Rates)) ∧
+                ∀ (Y : ℕ), 0 < Y → |sInf ReverseCover.Rates - ↑(First.approxC Y)| ≤ 1 / (2 * ↑Y))
+        (First.Source.ratio_eq zero_lt_one)))
+    (Eq.mpr
+      (id
+        (congrArg
+          (fun _a =>
+            IsLeast ReverseCover.Rates (sInf ReverseCover.Rates) ∧
+              Filter.Tendsto (ReverseCover.rate _a 1) Filter.atTop (nhds (sInf ReverseCover.Rates)) ∧
+                Filter.Tendsto (fun Y => ↑(First.approxC Y)) Filter.atTop (nhds (sInf ReverseCover.Rates)) ∧
+                  ∀ (Y : ℕ), 0 < Y → |sInf ReverseCover.Rates - ↑(First.approxC Y)| ≤ 1 / (2 * ↑Y))
+          (div_one 1)))
+      First.first_constant))
+def First.Source.covers : ℝ → ℝ → ℕ → First.Family → Prop :=
+fun v d n S => (∀ p ∈ S, 0 < p.1 ∧ 1 < p.2) ∧ ∀ i < n, ∃ p ∈ S, ∃ j, p.1 * p.2 ^ j = v + d * ↑i
+def First.Source.values : Set ℝ :=
+{r | ∃ v d, 0 ≤ v ∧ 0 < d ∧ First.Source.feasible v d ∧ Filter.liminf (First.Source.ratio v d) Filter.atTop = r}
+def First.approxC : ℕ → ℚ :=
+fun Y =>
+  have M := First.modulus Y 1;
+  ↑(First.numerator M) / (2 * (↑M * ↑M))
+theorem First.joint : ∀ (rationalOnly : Bool),
+  Filter.Tendsto (fun x => Padded.rate rationalOnly x.1 x.2) (Filter.atTop ×ˢ Filter.atTop)
+    (nhds (sInf First.Source.values)) :=
+fun rationalOnly =>
+  Eq.mpr
+    (id
+      (congrArg
+        (fun _a =>
+          Filter.Tendsto (fun x => Padded.rate rationalOnly x.1 x.2) (Filter.atTop ×ˢ Filter.atTop) (nhds (sInf _a)))
+        First.Source.all_values))
+    (Padded.joint_of_interval rationalOnly First.attained.right)
+1 / 2
+6
+3 / 8
