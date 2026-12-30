@@ -7,3 +7,7 @@ Audited theorem declarations are listed in Audit.lean and Axioms.txt, from the o
 ## First covering constant C1 (follow-up)
 
 [Verified finite approximation theorem](C1/README.md): the ordinary limiting covering rate for the positive integers attains Sanna's infimum over all feasible arithmetic progressions. Explicit computable rational approximants A_Y satisfy |C1 - A_Y| <= 1/(2Y) for every integer Y >= 1. This gives an effective characterization, not an elementary closed form or a tighter decimal enclosure. The precise theorem is First.Source.evaluation in [Statement.lean](C1/Statement.lean). The separate C1 proof directory contains all prerequisite modules, a fresh-build audit of 167 declarations, and reproducible build instructions. The original C2 project remains unchanged.
+
+## Faster C1 approximation and two-prime structure
+
+[Follow-up proof and verification](C1Fast/README.md) (Lean 4.36.0): divisor compression, exact two-prime grid optimization and a closed formula for two-prime moduli, improved uniform error |C1 - A_Y| <= log(4)/(Y log Y) for Y >= 2, and formal enclosure 0.341 < C1 < 0.37. The tighter interval 0.357846698 < C1 < 0.364126672 is verified by two separate exact-arithmetic programs, not Lean. The matching asymptotic error order is a separate AI-reviewed analytical argument; it is not Lean-verified. No elementary closed form for C1 is claimed. Both preceding proofs are preserved.

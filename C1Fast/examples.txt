@@ -1,0 +1,31 @@
+First.Source.evaluation :
+  IsLeast Source.values (sInf Source.values) ∧
+    Filter.Tendsto (Source.ratio 1 1) Filter.atTop (nhds (sInf Source.values)) ∧
+      Filter.Tendsto (fun Y => ↑(approxC Y)) Filter.atTop (nhds (sInf Source.values)) ∧
+        ∀ (Y : ℕ), 0 < Y → |sInf Source.values - ↑(approxC Y)| ≤ 1 / (2 * ↑Y)
+First.compressed (Y : ℕ) : approxC Y = divisorValue (modulus Y 1)
+First.compressedEval_correct (Y : ℕ) : compressedEval Y = approxC Y
+First.prefix_bracket (Y : ℕ) {U V : Targets → ℚ} (u : U ∅ = 0) (v : V ∅ = 0)
+  (h :
+    ∀ (t : ℕ),
+      have S := localSet (modulus Y 1) t;
+      U S ≤ ↑(F S) ∧ ↑(F S) ≤ V S) :
+  have M := modulus Y 1;
+  have r := ↑M.totient / (2 * ↑M);
+  r * prefixMass M U ≤ approxC Y ∧ approxC Y ≤ r * prefixMass M V
+First.Grid.exact_cost {p q : ℕ} (hp : 1 < p) (hq : Nat.Prime q) (ne : ¬q ∣ p) (I : Targets) (L : ℕ → ℕ) :
+  F (Grid.grid p q I L) = Grid.cost I L
+First.Grid.prefix_formula {p q A : ℕ} (hp : Nat.Prime p) (hq : Nat.Prime q) (pq : p < q) (ha : 0 < A) (B T : ℕ) :
+  localBill (p ^ A * q ^ B) T = ∑ j ∈ Finset.range (min A B + 1), Grid.tabs p q T j
+First.Grid.closed {p q A B : ℕ} (hp : Nat.Prime p) (hq : Nat.Prime q) (pq : p < q) (ha : 0 < A) (hb : 0 < B) :
+  divisorValue (p ^ A * q ^ B) = (1 - 1 / ↑p ^ 2) * (1 - 1 / ↑q ^ (min A B + 1)) / 2
+First.refined_lower {Y Z : ℕ} (hy : 0 < Y) (yz : Y ≤ Z) (hz : 1 < Z) :
+  ↑(approxC Y) * ↑(factorQ Y Z) * (1 - 2 * Real.log 4 / (↑Z * Real.log ↑Z)) ≤ ReverseCover.C₁
+First.exponential_upper (Y : ℕ) : ReverseCover.C₁ ≤ ↑(approxC Y) + ↑Y / (2 * 4 ^ Y)
+First.log_error {Y : ℕ} (hy : 1 < Y) : |ReverseCover.C₁ - ↑(approxC Y)| ≤ Real.log 4 / (↑Y * Real.log ↑Y)
+First.source_enclosure : 341 / 1000 < sInf Source.values ∧ sInf Source.values < 37 / 100
+3 / 8
+49
+1093 / 2916
+1093 / 2916
+9841 / 26244

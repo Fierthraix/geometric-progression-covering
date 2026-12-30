@@ -1,0 +1,17 @@
+Y 5 cutoff 40000 prefixes 252 certificates 252 direction groups 3389
+Outward bounds in units of 1e-9: 351078061 370420219
+Y 7 cutoff 15000 prefixes 387 certificates 387 direction groups 4944
+Outward bounds in units of 1e-9: 354553473 366587054
+Y 11 cutoff 14000 prefixes 594 certificates 498 direction groups 7441
+Outward bounds in units of 1e-9: 356078562 365766666
+Y 13 cutoff 7200 prefixes 634 certificates 634 direction groups 6097
+Outward bounds in units of 1e-9: 356753240 365045007
+Y 17 cutoff 12500 prefixes 1049 certificates 651 direction groups 11621
+Outward bounds in units of 1e-9: 357280652 364663078
+Y 23 cutoff 11000 prefixes 1455 certificates 727 direction groups 13717
+Outward bounds in units of 1e-9: 357663825 364329055
+Y 31 cutoff 12500 prefixes 2018 certificates 783 direction groups 17812
+Outward bounds in units of 1e-9: 357797486 364189510
+Y 43 cutoff 10000 prefixes 2300 certificates 801 direction groups 16499
+Outward bounds in units of 1e-9: 357846698 364126672
+Verified 0.357846698 < C1 < 0.364126672
