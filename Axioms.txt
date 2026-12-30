@@ -1,0 +1,2 @@
+'Progress.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progress.C₂' depends on axioms: [propext, Classical.choice, Quot.sound]
