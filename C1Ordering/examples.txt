@@ -1,0 +1,73 @@
+def First.Source.covers : ℝ → ℝ → ℕ → Family → Prop :=
+fun v d n S => (∀ p ∈ S, 0 < p.1 ∧ 1 < p.2) ∧ ∀ i < n, ∃ p ∈ S, ∃ j, p.1 * p.2 ^ j = v + d * ↑i
+def First.Source.ratio : ℝ → ℝ → ℕ → ℝ :=
+fun v d n => ↑(Source.size v d n) / ↑n
+def First.Source.values : Set ℝ :=
+{r | ∃ v d, 0 ≤ v ∧ 0 < d ∧ Source.feasible v d ∧ Filter.liminf (Source.ratio v d) Filter.atTop = r}
+def First.Spectrum.H : ℕ → ℝ :=
+fun b => Filter.liminf (ReverseCover.rate (1 / ↑b) 1) Filter.atTop
+def First.Spectrum.approx : ℕ → ℕ → ℝ :=
+fun Y b =>
+  have M := modulus Y b;
+  ↑(Spectrum.numerator M b) / (2 * (↑M * ↑M))
+First.Spectrum.original_limit {v d : ℝ} (hv : 0 < v) (hd : 0 < d) :
+  ∃ L, Filter.Tendsto (Source.ratio v d) Filter.atTop (nhds L)
+First.Spectrum.rational_limit {a b : ℕ} {d : ℝ} (pa : 0 < a) (pb : 0 < b) (co : a.Coprime b) (hd : 0 < d) :
+  Filter.Tendsto (ReverseCover.rate (↑a / ↑b) d) Filter.atTop (nhds (H b))
+First.Spectrum.minimizers {v d : ℝ} (hv : 0 < v) (hd : 0 < d) :
+  (Filter.liminf (Source.ratio v d) Filter.atTop = sInf Source.values ↔ ∃ m, 0 < m ∧ v = ↑m * d) ∧
+    ((¬∃ m, 0 < m ∧ v = ↑m * d) → 3 / 8 ≤ Filter.liminf (Source.ratio v d) Filter.atTop)
+First.Spectrum.denominator_gap {a b : ℕ} {d : ℝ} (pa : 0 < a) (pb : 1 < b) (co : a.Coprime b) (hd : 0 < d) :
+  3 / 8 ≤ Filter.liminf (ReverseCover.rate (↑a / ↑b) d) Filter.atTop ∧
+    (1 - 1 / ↑b) / 2 ≤ Filter.liminf (ReverseCover.rate (↑a / ↑b) d) Filter.atTop
+First.Spectrum.first_value : H 1 = sInf Source.values
+First.Spectrum.half_iff {v d : ℝ} (hv : 0 < v) (hd : 0 < d) :
+  Filter.liminf (Source.ratio v d) Filter.atTop = 1 / 2 ↔ Irrational (v / d)
+First.Spectrum.canonical {b : ℕ} (p : 0 < b) :
+  Filter.Tendsto (fun Y => approx Y b) Filter.atTop (nhds (H b)) ∧ ∀ (Y : ℕ), 0 < Y → |H b - approx Y b| ≤ ↑b / ↑Y
+First.Spectrum.gap {b : ℕ} (p : 1 < b) : max (3 / 8) ((1 - 1 / ↑b) / 2) ≤ H b
+First.Spectrum.below_half {b : ℕ} (p : 0 < b) : H b ≤ 1 / 2 - 1 / (4 * (↑b + 1) ^ 2)
+First.Spectrum.large_denominator : Filter.Tendsto H Filter.atTop (nhds (1 / 2))
+First.Spectrum.spectrum : Source.values = insert (1 / 2) rationalValues
+First.Spectrum.infinite : rationalValues.Infinite
+First.Spectrum.finite_below {r : ℝ} (h : r < 1 / 2) : (Source.values ∩ Set.Iic r).Finite
+First.Spectrum.totient_bound {b : ℕ} (p : 0 < b) : 1 / 2 - H b ≤ ↑b.totient / ↑b ^ 2
+First.Spectrum.fixed_step {b k h u v x y z w : ℕ} (pb : 0 < b) (pk : 0 < k) (ph : 0 < h) (ne : k ≠ h) (pv : 0 < v)
+  (e : k * quad b x = h * quad b y) (e' : k * quad b (x + u) = h * quad b (y + v)) (f : k * quad b z = h * quad b w)
+  (f' : k * quad b (z + u) = h * quad b (w + v)) : x = z
+First.Spectrum.arc_card {b k h K : ℕ} (pb : 0 < b) (pk : 0 < k) (ph : 0 < h) (ne : k ≠ h) (pK : 0 < K) :
+  (arc b k h).card ≤ K * K + (4 * b / K + 1)
+First.Spectrum.many_selected {b L : ℕ} (s : Scale b L) : b.totient ≤ 2 * Finset.card (selected b L)
+First.Spectrum.gcd_sum {b L x : ℕ} (s : Scale b L) (hx : x ∈ selected b L) :
+  64 * ∑ y ∈ others b L x, common b x y ≤ b ^ 2
+First.Spectrum.thin_matching {ι : Type} (T : Finset ι) (f : ι → Targets) (card : ∀ i ∈ T, Finset.card (f i) = 3)
+  (thin : ∀ (z : ℕ), {i ∈ T | z ∈ f i}.card ≤ 2) : ∃ U ⊆ T, (↑U).PairwiseDisjoint f ∧ T.card ≤ 4 * U.card
+First.Spectrum.pack_saving {b L : ℕ} (s : Scale b L) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, 64 * F (ap 1 b (9 * b ^ 2 * n)) + b.totient * n ≤ 64 * (9 * b ^ 2 * n)
+First.Spectrum.scale_bound {b L : ℕ} (s : Scale b L) : ↑b.totient / (1152 * ↑b ^ 2) ≤ 1 / 2 - H b
+First.Spectrum.endpoint_order :
+  ∀ᶠ (b : ℕ) in Filter.atTop, ↑b.totient / (1152 * ↑b ^ 2) ≤ 1 / 2 - H b ∧ 1 / 2 - H b ≤ ↑b.totient / ↑b ^ 2
+def First.Ordering.positiveDensity : (ℕ → Prop) → Prop :=
+fun P => ∃ K, 0 < K ∧ ∀ᶠ (N : ℕ) in Filter.atTop, N ≤ K * (Finset.filter P (Finset.range N)).card
+def First.Ordering.deficit : ℕ → ℝ :=
+fun n => 1 / 2 - H n
+First.Ordering.density_factor {k D : ℕ} {A B : ℕ → ℕ} (f : Forms k D A B) {F : ℝ} (p : 0 < F) (N : ℕ) :
+  positiveDensity fun n =>
+    N ≤ n ∧ ∀ (i j : ℕ), i < j → j < k → F * densityFactor (form A B j n) < densityFactor (form A B i n)
+First.Ordering.simultaneous {k D : ℕ} {A B : ℕ → ℕ} (f : Forms k D A B) {C : ℝ} (c : 0 < C) :
+  positiveDensity fun n => 0 < n ∧ ∀ (i j : ℕ), i < j → j < k → C * deficit (form A B j n) < deficit (form A B i n)
+First.Ordering.proportional_bound {x y B : ℕ} (px : 0 < x) (py : 0 < y) (pb : 0 < B) (d : y ∣ B * x)
+  (u : ↑x * deficit x ≤ densityFactor x) (v : densityFactor y ≤ 1152 * ↑y * deficit y) :
+  deficit x ≤ 1152 * ↑B / densityFactor B * deficit y
+First.Ordering.patterns_iff {k : ℕ} {A B : ℕ → ℕ} (p : ∀ i < k, 0 < A i) :
+  patterns k A B ↔ ∀ (i j : ℕ), i < j → j < k → A i * B j ≠ A j * B i
+First.Ordering.affine_criterion (k : ℕ) (A B : ℕ → ℕ) (p : ∀ i < k, 0 < A i) :
+  (∀ (C : ℝ),
+      0 < C →
+        positiveDensity fun n =>
+          0 < n ∧ ∀ (i j : ℕ), i < j → j < k → C * (1 / 2 - H (A j * n + B j)) < 1 / 2 - H (A i * n + B i)) ↔
+    ∀ (i j : ℕ), i < j → j < k → A i * B j ≠ A j * B i
+First.Ordering.permuted (k : ℕ) (u : ℕ → ℕ) (inj : ∀ (i j : ℕ), i < j → j < k → u i ≠ u j) :
+  positiveDensity fun n => 0 < n ∧ ∀ (i j : ℕ), i < j → j < k → H (n + u i) < H (n + u j)
+First.Ordering.consecutive (k : ℕ) (σ : Equiv.Perm (Fin k)) :
+  positiveDensity fun n => 0 < n ∧ ∀ (i j : Fin k), i < j → H (n + ↑(σ i)) < H (n + ↑(σ j))

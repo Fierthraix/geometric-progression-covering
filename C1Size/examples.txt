@@ -1,0 +1,41 @@
+def First.Tiles.Tile : Targets → Prop :=
+fun S =>
+  (∀ s ∈ S, 0 < s) ∧
+    1 ∈ S ∧
+      ∃ R,
+        (∀ (x : ℕ), 0 < x → ∃ t ∈ R, ∃ s ∈ S, t * s = x) ∧
+          ∀ t ∈ R, ∀ s ∈ S, ∀ u ∈ R, ∀ b ∈ S, t * s = u * b → t = u ∧ s = b
+def First.price : Targets → Finset Targets → ℕ :=
+fun S D => 2 * D.card + Finset.card (S \ D.biUnion id)
+def First.Tiles.price : Targets → ℚ :=
+fun S => mass S / (2 * Compact.recip S)
+def First.Tiles.sizePrices : ℕ → Set ℝ :=
+fun n => {x | ∃ S, Tile S ∧ Finset.card S ≤ n ∧ x = ↑(Tiles.price S)}
+def First.Tiles.bestSize : ℕ → ℝ :=
+fun n => sInf (sizePrices n)
+def First.Tiles.scaleSize : ℕ → ℝ :=
+fun n => Real.log ↑n * Real.log (Real.log ↑n) ^ 2
+First.Tiles.variational :
+  sInf Source.values = sInf prices ∧ sInf Source.values = sInf rectanglePrices ∧ sInf Source.values ∉ prices
+First.Tiles.support_theta : (fun k => bestK k - sInf Source.values) =Θ[Filter.atTop] fun k => 1 / (↑k * Real.log ↑k ^ 2)
+First.Tiles.atom_cube {S A : Targets} (t : Tile S) (s : A ⊆ atoms S) : Compact.prim A ∈ S
+First.Tiles.atom_count {S : Targets} (t : Tile S) : 2 ^ (atoms S).card ≤ Finset.card S
+First.Tiles.atom_weight {S : Targets} (t : Tile S) : ∏ m ∈ atoms S, (1 + 1 / ↑m) ≤ Compact.recip S
+First.Tiles.cardinal_band {S : Targets} {Y k : ℕ} (t : Tile S) (b : Finset.card S ≤ 2 ^ k) (hy : 0 < Y)
+  (h : 3200 + 2 * k ≤ (Pairs.band Y).card) : ↑k / (25600 * ↑Y ^ 2) ≤ ↑(Tiles.price S) - sInf Source.values
+First.Tiles.cardinal_low :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ (S : Targets),
+      Tile S → Finset.card S ≤ 2 ^ k → 1 / (430000000 * ↑k * Real.log ↑k ^ 2) ≤ ↑(Tiles.price S) - sInf Source.values
+First.Tiles.cardinal_high :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∃ S,
+      Tile S ∧
+        Finset.card S ≤ 2 ^ (16 * k) ∧
+          ↑(Tiles.price S) - sInf Source.values ≤ 8 * (Real.log 4 + 1) / (↑k * Real.log ↑k ^ 2)
+First.Tiles.size_bounds :
+  ∀ᶠ (n : ℕ) in Filter.atTop,
+    1 / (5160000000 * scaleSize n) ≤ bestSize n - sInf Source.values ∧
+      bestSize n - sInf Source.values ≤ 1024 * (Real.log 4 + 1) / scaleSize n
+First.Tiles.cardinal_theta :
+  (fun n => bestSize n - sInf Source.values) =Θ[Filter.atTop] fun n => 1 / (Real.log ↑n * Real.log (Real.log ↑n) ^ 2)
